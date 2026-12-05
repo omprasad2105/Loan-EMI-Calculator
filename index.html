@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan & EMI Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Loan & EMI Calculator</h1>
+      <p>Adjust your loan parameters to calculate monthly payments and total interest.</p>
+    </header>
+
+    <main class="calculator-grid">
+      <!-- Input Controls Section -->
+      <section class="card inputs-section">
+        <div class="input-group">
+          <div class="label-row">
+            <label for="amountInput">Loan Amount ($)</label>
+            <input type="number" id="amountInput" value="50000" min="1000" max="1000000" step="500" />
+          </div>
+          <input type="range" id="amountSlider" value="50000" min="1000" max="1000000" step="500" />
+        </div>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label for="rateInput">Interest Rate (% per year)</label>
+            <input type="number" id="rateInput" value="7.5" min="0.1" max="30" step="0.1" />
+          </div>
+          <input type="range" id="rateSlider" value="7.5" min="0.1" max="30" step="0.1" />
+        </div>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label for="tenureInput">Loan Tenure</label>
+            <div class="tenure-controls">
+              <input type="number" id="tenureInput" value="5" min="1" max="30" step="1" />
+              <select id="tenureType">
+                <option value="years" selected>Years</option>
+                <option value="months">Months</option>
+              </select>
+            </div>
+          </div>
+          <input type="range" id="tenureSlider" value="5" min="1" max="30" step="1" />
+        </div>
+      </section>
+
+      <!-- Results Summary Section -->
+      <section class="card results-section">
+        <div class="emi-box">
+          <span>Monthly Payment (EMI)</span>
+          <h2 id="monthlyEmi">$0.00</h2>
+        </div>
+
+        <div class="breakdown">
+          <div class="breakdown-item">
+            <span class="dot principal-dot"></span>
+            <span class="label">Principal Amount</span>
+            <strong id="totalPrincipal">$0.00</strong>
+          </div>
+          <div class="breakdown-item">
+            <span class="dot interest-dot"></span>
+            <span class="label">Total Interest</span>
+            <strong id="totalInterest">$0.00</strong>
+          </div>
+          <div class="breakdown-item total-row">
+            <span class="label">Total Payable</span>
+            <strong id="totalPayable">$0.00</strong>
+          </div>
+        </div>
+
+        <!-- Visual Ratio Bar -->
+        <div class="progress-bar-container" title="Principal vs Interest Ratio">
+          <div id="principalBar" class="progress-principal" style="width: 80%;"></div>
+          <div id="interestBar" class="progress-interest" style="width: 20%;"></div>
+        </div>
+        <div class="bar-legend">
+          <span id="principalPercent">Principal: 80%</span>
+          <span id="interestPercent">Interest: 20%</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Amortization Schedule Table -->
+    <section class="card schedule-section">
+      <div class="schedule-header">
+        <h3>Payment Schedule (Amortization)</h3>
+        <button id="toggleScheduleBtn" type="button">Show Schedule</button>
+      </div>
+      <div id="tableWrapper" class="table-wrapper hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>EMI</th>
+              <th>Principal Paid</th>
+              <th>Interest Paid</th>
+              <th>Remaining Balance</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
